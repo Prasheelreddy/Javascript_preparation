@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>Begin</div>
+
+    <ul class="parentList">
+        <li>Information</li>
+        <li>Information2</li>
+    </ul>
+
+    <div>End</div>
+
+    <script>
+        for (let i = 0; i < document.body.children.length; i++) {
+            console.log(document.body.children[i]); // Text, DIV, Text, UL, ..., SCRIPT
+        }
+
+        console.log("first element",document.body.firstElementChild)
+        console.log(Array.from(document.body.children).includes(document.body.firstChild))
+        console.log(document.querySelectorAll('body :nth-child(2) > li:last-child')[0].textContent);
+        console.log(document.querySelector('div').textContent)
+    </script
+    ...more stuff...
+</body>
+
+</html>

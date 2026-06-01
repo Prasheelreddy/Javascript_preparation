@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sortable table</title>
+</head>
+
+<body>
+    <table id="grid" style="border: 1px solid black;">
+        <thead>
+            <tr>
+                <th data-type="number">Age</th>
+                <th data-type="string">Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>9</td>
+                <td>Eugene</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>John</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>Ann</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Ilya</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Pete</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+<script>
+    
+    const container = document.getElementById('grid')
+
+    container.addEventListener('click',(e)=>{
+        if(e.target.tagName!='TH'){
+            return
+        }
+
+        let th = e.target
+        console.dir(th)
+        sortTable(th.cellIndex,th.dataset.type)
+        
+    })
+
+    function sortTable(index,type){
+        const tableRows = Array.from(container.tBodies[0].rows);
+        console.log(tableRows)
+        const dataType = type==='number'?Number:String
+
+        tableRows.sort((a, b) => {
+            if(type==='number'){
+                return  Number(a.cells[index].innerText) - Number(b.cells[index].innerText)
+            }else{
+                return  a.cells[index].innerText.localeCompare(b.cells[index].innerText)
+
+            }
+        })
+           
+        console.log("sorted",dataType)
+        console.log(tableRows)
+        const tbody = container.tBodies[0];
+        tableRows.forEach(row => tbody.appendChild(row));
+
+        // arr.sort((a, b) =>
+        //  a.age - b.age || a.name.localeCompare(b.name)
+        //);
+
+    }
+</script>
+
+</html>

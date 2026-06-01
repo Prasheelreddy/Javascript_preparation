@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lists of lists</title>
+</head>
+<body>
+    <ul id="parent">
+        <li><span>Animals</span>
+            <ul>
+                <li><span>Mammals</span>
+                    <ul>
+                        <li>Cows</li>
+                        <li>Donkeys</li>
+                        <li>Dogs</li>
+                        <li>Tigers</li>
+                    </ul>
+                </li>
+                <li><span>Others</span>
+                    <ul>
+                        <li>Snakes</li>
+                        <li>Birds</li>
+                        <li>Lizards</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><span>Fishes</span>
+            <ul>
+                <li><span>Aqua</span>
+                    <ul>
+                        <li>Guppy</li>
+                        <li>starfish</li>
+                    </ul>
+                </li>
+                <li><span>others</span>
+                    <ul>
+                        <li>sea trout</li>
+                    
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</body>
+<script>
+    const parent = document.getElementById('parent');
+    parent.addEventListener('click',(e)=>{
+        if(e.target.tagName!='SPAN'){
+            return
+        }
+
+        if(e.target.nextElementSibling){
+            e.target.nextElementSibling.hidden=!e.target.nextElementSibling.hidden
+        }
+    })
+    
+</script>
+</html>
